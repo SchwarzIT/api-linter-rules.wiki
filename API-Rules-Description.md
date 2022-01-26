@@ -1,14 +1,60 @@
 Schwarz API custom rulesets depend heavily on [Spectral OAS Recommended Rules](https://meta.stoplight.io/docs/spectral/ZG9jOjExNw-open-api-rules#license-url). We consider them to be a very good starting point that we built our custom rules on top of it.
 
-Below you´ll find a more semantic description about the different ruleset categories and their implemented rules.
+Below you´ll find a more semantic description about the API Documentation rulesets.
 
 ***
 
-## Documentation rules
+## API Documentation rules
+
+### path-must-match-api-standards
+
+* Rule to check if provided paths stick to API best practices (excluding the "well-known" paths)
+* Product API Severity Level: 1 (warn)
+* BFF API Severity Level: 2 (info)
+* Legacy API Severity Level: 3 (hint)
+* Status: DEACTIVATED - in discussion
+
+```yml
+path-must-match-api-standards:
+  description: API Path must match company api uri standards
+  message: "{{description}}; {{property}} incorrect. Example: /digital-twin/api/v1/products"
+  severity: error
+  resolved: false
+  given: $.paths[?(!@property.match(/well-known/ig))~]
+  then:
+    function: pattern
+    functionOptions:
+      match: ^\/([a-z-]+)\/api\/(v[1-9])\/([a-z]+(\w+s\b.*))
+```
+
+### servers-must-match-api-standards
+
+* Rule to check check if provided server urls stick to the API best practices (excluding the "well-known" paths)
+* Product API Severity Level: 1 (warn)
+* BFF API Severity Level: 2 (info)
+* Legacy API Severity Level: 3 (hint)
+* Status: DEACTIVATED - in discussion
+
+```yml
+servers-must-match-api-standards:
+  description: Servers must match company api standards
+  message: "{{description}}; {{property}}:{{value}} incorrect. Example: https://live.api.schwarz/digital-twin/api/v1/products"
+  severity: error
+  resolved: false
+  given: "$.servers..url"
+  then:
+    function: pattern
+    functionOptions:
+      match: "^((http[s]?):\/\/)([a-z]+)([.+])api.schwarz"
+```
 
 ### common-responses-unauthorized
 
 * Rule to check if 401 response is implemented on all paths responses (excluding the "well-known" paths)
+* Product API Severity Level: 1 (warn)
+* BFF API Severity Level: 2 (info)
+* Legacy API Severity Level: 3 (hint)
+* Status: Activated
 
 ```yml
 common-responses-unauthorized:
@@ -24,6 +70,10 @@ common-responses-unauthorized:
 ### http-verbs-should-be-used
 
 * Rule to check if a resource is implementing all intended HTTP verbs for a data source (excluding the "well-known" paths)
+* Product API Severity Level: 1 (warn)
+* BFF API Severity Level: 2 (info)
+* Legacy API Severity Level: 3 (hint)
+* Status: Activated
 
 ```yml
 http-verbs-should-be-used:
@@ -47,6 +97,10 @@ http-verbs-should-be-used:
 ### no-http-verbs-in-resources
 
 * Rule to check misuse of http verbs in url names (excluding the "well-known" paths)
+* Product API Severity Level: 1 (warn)
+* BFF API Severity Level: 2 (info)
+* Legacy API Severity Level: 3 (hint)
+* Status: Activated
 
 ```yml
 no-http-verbs-in-resources:
@@ -63,6 +117,10 @@ no-http-verbs-in-resources:
 ### description-is-mandatory
 
 * Rule to check if every path is having a description field (excluding the "well-known" paths)
+* Product API Severity Level: 1 (warn)
+* BFF API Severity Level: 2 (info)
+* Legacy API Severity Level: 3 (hint)
+* Status: Activated
 
 ```yml
 description-is-mandatory:
@@ -78,6 +136,10 @@ description-is-mandatory:
 ### info-description
 
 * Rule to check global description of provided API and it´s min length of 100chars
+* Product API Severity Level: 1 (warn)
+* BFF API Severity Level: 2 (info)
+* Legacy API Severity Level: 3 (hint)
+* Status: Activated
 
 ```yml
 info-description:
@@ -97,6 +159,10 @@ info-description:
 ### contact-information
 
 * Rule to check if contact data for the provided API is in place
+* Product API Severity Level: 1 (warn)
+* BFF API Severity Level: 2 (info)
+* Legacy API Severity Level: 3 (hint)
+* Status: Activated
 
 ```yml
 contact-information:
@@ -116,6 +182,10 @@ contact-information:
 ### path-description
 
 * Rule to check if path has a description property (excluding the "well-known" paths)
+* Product API Severity Level: 1 (warn)
+* BFF API Severity Level: 2 (info)
+* Legacy API Severity Level: 3 (hint)
+* Status: Activated
 
 ```yml
 path-description:
@@ -127,5 +197,3 @@ path-description:
     - field: description
       function: truthy
 ```
-
-## Endpoint rules
