@@ -1,6 +1,6 @@
 # Welcome to the api-linter-rules wiki!
 
-In the general section of this wiki we would like to provide some background, why we have decided to use automated API quality assurance and what benefits come along with this approach.
+In the general section of this wiki we would like to provide some background why we have decided to use automated API quality assurance and what benefits come along with this approach.
 
 ## Motivation for API-Linting
 
@@ -17,16 +17,27 @@ If yes -> just continue reading, otherwise TLDR...
 
 ## API Types
 
+We as SchwarzIT believe that there is more than just one generic "HTTP API" type. Like many other companies we do have application development in the direction of internal and external (Internet) usage, partially just satisfying one consumers (e.g. WebApp, MobileApp) data interest at a time with special purpose API´s, partially satisfying more than one consumers data interest with a more generic structure of the HTTP API. And of cause, we have to respect reality - there is a lot of important legacy API´s not fitting in one of the 2 mentioned types.
+
 ### Product API´s
+
+* Consumers: >1
+* Purpose: generic
 
 ### "Backend-For-Frontend" API´s
 
+* Consumers: 1
+* Purpose: special
+
 ### Legacy API´s
+
+* Consumers: 1 / >1
+* Purpose: special / generic
 
 ## Dev process integration, Left Shift, Developer enablement
 
 ### Dev process integration
 
-### Left shift
+### Left shift / Benefits of early integration
 
 ### Developer enablement
