@@ -36,6 +36,8 @@ We as SchwarzIT believe that there is more than just one generic "HTTP API" type
 
 ## Dev process integration, Left Shift, Developer enablement
 
+API Linting itself shall be usable as intuitive as possible for every 
+
 ### Dev process integration
 
 ### Left shift / Benefits of early integration

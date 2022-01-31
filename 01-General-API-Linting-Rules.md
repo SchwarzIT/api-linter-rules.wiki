@@ -11,7 +11,7 @@ Below you´ll find a more semantic description about the API General rulesets.
 * Rule to check if provided paths stick to API best practices
 * Product API Severity Level: 1 (warn)
 * BFF API Severity Level: 2 (info)
-* Legacy API Severity Level: 3 (hint)
+* Legacy API Severity Level: 3 (info)
 * Status: DEACTIVATED - in discussion
 
 ```yml
@@ -32,7 +32,7 @@ path-must-match-api-standards:
 * Rule to check check if provided server urls stick to the API best practices
 * Product API Severity Level: 1 (warn)
 * BFF API Severity Level: 2 (info)
-* Legacy API Severity Level: 3 (hint)
+* Legacy API Severity Level: 3 (info)
 * Status: DEACTIVATED - in discussion
 
 ```yml
@@ -53,7 +53,7 @@ servers-must-match-api-standards:
 * Rule to check if given API spec does have at least one path defined
 * Product API Severity Level: 1 (warn)
 * BFF API Severity Level: 2 (info)
-* Legacy API Severity Level: 3 (hint)
+* Legacy API Severity Level: 3 (info)
 * Status: Activated
 
 ```yml

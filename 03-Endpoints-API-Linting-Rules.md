@@ -11,7 +11,7 @@ Below you´ll find a more semantic description about the API Endpoints rulesets.
 * Rule to check if 401 response is implemented on all paths responses
 * Product API Severity Level: 1 (warn)
 * BFF API Severity Level: 2 (info)
-* Legacy API Severity Level: 3 (hint)
+* Legacy API Severity Level: 3 (info)
 * Status: Activated
 
 ```yml
@@ -30,7 +30,7 @@ common-responses-unauthorized:
 * Rule to check if a resource is implementing all intended HTTP verbs for a data source
 * Product API Severity Level: 1 (warn)
 * BFF API Severity Level: 2 (info)
-* Legacy API Severity Level: 3 (hint)
+* Legacy API Severity Level: 3 (info)
 * Status: Activated
 
 ```yml
@@ -57,7 +57,7 @@ http-verbs-should-be-used:
 * Rule to check misuse of http verbs in url names
 * Product API Severity Level: 1 (warn)
 * BFF API Severity Level: 2 (info)
-* Legacy API Severity Level: 3 (hint)
+* Legacy API Severity Level: 3 (info)
 * Status: Activated
 
 ```yml
@@ -77,7 +77,7 @@ no-http-verbs-in-resources:
 * Rule to check if every path with http status code of 200 or 201 has a response body defined
 * Product API Severity Level: 1 (warn)
 * BFF API Severity Level: 2 (info)
-* Legacy API Severity Level: 3 (hint)
+* Legacy API Severity Level: 3 (info)
 * Status: Activated
 
 ```yml
@@ -98,7 +98,7 @@ must-have-response-body:
 * Rule to check if every path response has a defined content type
 * Product API Severity Level: 1 (warn)
 * BFF API Severity Level: 2 (info)
-* Legacy API Severity Level: 3 (hint)
+* Legacy API Severity Level: 3 (info)
 * Status: Activated
 
 ```yml
@@ -119,7 +119,7 @@ must-have-content-type:
 * Rule to check if every every DTO has at least one example as part of the
 * Product API Severity Level: 1 (warn)
 * BFF API Severity Level: 2 (info)
-* Legacy API Severity Level: 3 (hint)
+* Legacy API Severity Level: 3 (info)
 * Status: Activated
 
 ```yml
@@ -140,7 +140,7 @@ description: Every DTO should define at least one example
 * Rule to check if every path specifies at least one tag
 * Product API Severity Level: 1 (warn)
 * BFF API Severity Level: 2 (info)
-* Legacy API Severity Level: 3 (hint)
+* Legacy API Severity Level: 3 (info)
 * Status: Activated
 
 ```yml
@@ -161,7 +161,7 @@ path-must-specify-tags:
 * Rule to check if every path has a description defined
 * Product API Severity Level: 1 (warn)
 * BFF API Severity Level: 2 (info)
-* Legacy API Severity Level: 3 (hint)
+* Legacy API Severity Level: 3 (info)
 * Status: Activated
 
 ```yml
