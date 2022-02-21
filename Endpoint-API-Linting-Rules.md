@@ -12,9 +12,9 @@ Rule to check if a 401 response is implemented on all paths responses
 
 **Severities**
 
-- Product API Severity Level: warn
-- BFF API Severity Level: info
-- Legacy API Severity Level: info
+- Product API Severity Level: hint
+- BFF API Severity Level: hint
+- Legacy API Severity Level: hint
 
 ```yml
 common-responses-unauthorized:
@@ -33,7 +33,7 @@ Rule to check if a resource is implementing all intended HTTP verbs for a data s
 
 **Severities**
 
-- Product API Severity Level: warn
+- Product API Severity Level: info
 - BFF API Severity Level: info
 - Legacy API Severity Level: info
 
