@@ -179,6 +179,8 @@ path-description-is-mandatory:
   description: Every route of an API should have a description
   message: "{{description}}; property: {{property}} is missing"
   severity: error
+  formats:
+    - oas3
   given: $.paths[?(!@property.match(/well-known/ig))]
   then:
     - field: description
@@ -200,6 +202,8 @@ path-must-specify-tags:
   description: Every route must specify at least one tag it belongs to
   message: "{{description}}; property tags is missing at: {{path}}"
   severity: error
+  formats:
+    - oas3
   given: $.paths[?(!@property.match(/well-known/ig))].*
   then:
     - field: tags
