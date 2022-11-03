@@ -35,7 +35,7 @@ Rule to check if a resource is implementing all intended HTTP verbs for a data s
 
 - Product API Severity Level: info
 - BFF API Severity Level: off
-- Legacy API Severity Level: info
+- Legacy API Severity Level: off
 
 ```yml
 http-verbs-should-be-used:
