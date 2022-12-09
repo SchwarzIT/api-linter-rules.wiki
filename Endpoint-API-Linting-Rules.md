@@ -27,35 +27,6 @@ common-responses-unauthorized:
       function: truthy
 ```
 
-### http-verbs-should-be-used
-
-Rule to check if a resource is implementing all intended HTTP verbs for a data source
-
-**Severities**
-
-- Product API Severity Level: info
-- BFF API Severity Level: off
-- Legacy API Severity Level: off
-
-```yml
-http-verbs-should-be-used:
-  description: HTTP verbs should be used to express different actions or functions on a resource
-  message: "{{description}}; The HTTP verb {{property}} is missing."
-  severity: error
-  given: $.paths[?(!@property.match(/well-known/ig))]
-  then:
-    - field: get
-      function: truthy
-    - field: post
-      function: truthy
-    - field: put
-      function: truthy
-    - field: patch
-      function: truthy
-    - field: delete
-      function: truthy
-```
-
 ### must-define-example-schema
 
 Rule to check that every DTO has at least one example
@@ -103,43 +74,6 @@ must-have-content-type:
       function: pattern
       functionOptions:
         match: "/"
-```
-
-### must-have-response-body
-
-Rule to check that every path with HTTP status code of 200 or 201 has a response body defined
-
-**Severities**
-
-- Product API Severity Level: warn
-- BFF API Severity Level: info
-- Legacy API Severity Level: info
-
-```yml
-must-have-response-body:
-  description: Every route returning a http status code of 200 or 201 must have a response body defined
-  message: "{{description}}; property {{property}} is missing at path: {{path}}"
-  severity: error
-  given: $.paths[?(!@property.match(/well-known/ig))].[?(@property === 'get')].responses[200,201,"200","201"]
-  formats:
-    - oas3
-  then:
-    - field: content
-      function: truthy
-    - field: description
-      function: truthy
-oas2-must-have-response-body:
-  description: Every route returning a http status code of 200 or 201 must have a response body defined
-  message: "{{description}}; property {{property}} is missing at path: {{path}}"
-  severity: error
-  formats:
-    - oas2
-  given: $.paths[?(!@property.match(/well-known/ig))].[?(@property === 'get')].responses[200,201,"200","201"]
-  then:
-    - field: schema
-      function: truthy
-    - field: description
-      function: truthy
 ```
 
 ### no-http-verbs-in-resources

@@ -57,25 +57,3 @@ info-description:
         min: 100
 ```
 
-### path-dto-reference
-
-Rule to check if DTO's are used to specify the schema of a request or response
-
-**Severities**
-
-- Product API Severity Level: warn
-- BFF API Severity Level: info
-- Legacy API Severity Level: info
-
-```yml
-path-dto-reference:
-  description: DTOs should be used to specify the schema(data types) of a request / response
-  message: "{{description}}; property {{property}} is missing"
-  severity: error
-  given: $.components.schemas
-  then:
-    - function: length
-      functionOptions:
-        min: 1
-```
-
