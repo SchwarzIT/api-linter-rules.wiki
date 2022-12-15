@@ -98,29 +98,6 @@ no-http-verbs-in-resources:
       notMatch: \/(get|post|put|patch|delete)(\/|$)
 ```
 
-### path-description-is-mandatory
-
-Rule to check if every path has a description defined
-
-**Severities**
-
-- Product API Severity Level: warn
-- BFF API Severity Level: info
-- Legacy API Severity Level: info
-
-```yml
-path-description-is-mandatory:
-  description: Every route of an API should have a description
-  message: "{{description}}; property: {{property}} is missing"
-  severity: error
-  formats:
-    - oas3
-  given: $.paths[?(!@property.match(/well-known/ig))]
-  then:
-    - field: description
-      function: truthy
-```
-
 ### path-must-specify-tags
 
 Rule to check if every path specifies at least one tag
