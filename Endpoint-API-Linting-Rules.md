@@ -51,31 +51,6 @@ must-define-example-schema:
           - examples
 ```
 
-### must-have-content-type
-
-Rule to check that every path response has a content type defined
-
-**Severities**
-
-- Product API Severity Level: warn
-- BFF API Severity Level: info
-- Legacy API Severity Level: info
-
-```yml
-must-have-content-type:
-  description: Every response must specify its content type
-  message: "{{description}}; property {{property}} is missing or not a valid content-type"
-  severity: error
-  given: $.paths[?(!@property.match(/well-known/ig))]..content
-  then:
-    - field: "@key"
-      function: truthy
-    - field: "@key"
-      function: pattern
-      functionOptions:
-        match: "/"
-```
-
 ### no-http-verbs-in-resources
 
 Rule to check misuse of http verbs in url names
