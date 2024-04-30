@@ -90,7 +90,7 @@ path-must-specify-tags:
   severity: error
   formats:
     - oas3
-  given: $.paths[?(!@property.match(/well-known/ig))].[get,post,put,delete,patch,options,head,trace]
+  given: $.paths[?(!@property.match(/well-known/ig))][get,post,put,delete,patch,options,head,trace]
   then:
     - field: tags
       function: truthy
